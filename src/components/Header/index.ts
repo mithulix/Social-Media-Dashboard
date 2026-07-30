@@ -1,5 +1,5 @@
-// Import ToggleButton component and dataFake type from respective files
-import { getTotalFollowers } from "../../api/api";
+// Import ToggleButton component and dashboard data utilities
+import { getDashboardSummary } from "../../api/api";
 import type { dataFake } from "../../api/api";
 import { ToggleButton } from "../ToggleButton";
 // Import styles for this component
@@ -17,13 +17,17 @@ export function Header({data}: Props) {
     return null;
   }
 
+  const summary = getDashboardSummary(data);
+  const metricLabel =
+    summary.label.charAt(0).toUpperCase() + summary.label.slice(1);
+
   // Render Header component
   return (
     <div id="container-header">
       {/* Render title and total followers */}
       <div id="title-container">
         <h1>Social Media Dashboard</h1>
-        <span>Total Followers: {getTotalFollowers(data)}</span>
+        <span>Total {metricLabel}: {summary.total}</span>
       </div>
 
       {/* Render toggle button and theme color */}

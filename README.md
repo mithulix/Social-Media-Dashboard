@@ -66,6 +66,30 @@ Once you have installed and launched the app, follow these steps to get started:
 
 7. Generate and export reports to track your social media performance and share insights with others.
 
+## Xquik Export Normalization
+
+Use `normalizeXquikRows` in `src/api/xquik.ts` to convert Xquik tweet data
+into the dashboard's existing card shapes.
+
+```ts
+import { normalizeXquikRows } from "./api/xquik";
+
+const dashboardData = normalizeXquikRows(rowsFromXquik);
+```
+
+Pass tweet `data` objects from the
+[Xquik API](https://docs.xquik.com/guides/types), or rows produced through the
+[CLI and SDK workflow](https://docs.xquik.com/sdks/cli). The normalizer accepts
+current camelCase metrics and common export aliases. These include likes,
+replies, retweets, quotes, bookmarks, and views.
+
+The follower card displays total views and post count with accurate labels.
+The overview card displays total engagements and engagement rate. It does not
+invent a trend when no comparison period exists.
+
+Xquik is an independent third-party service. Not affiliated with X Corp.
+"Twitter" and "X" are trademarks of X Corp.
+
 ## Technologies
 <p align="center">
   <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React" width="50" height="50" />

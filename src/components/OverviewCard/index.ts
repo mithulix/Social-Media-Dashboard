@@ -20,6 +20,13 @@ export function OverviewCard({ data }: Props) {
     return null;
   }
 
+  const statusClass =
+    data.status === undefined
+      ? undefined
+      : data.status
+        ? "green-status"
+        : "red-status";
+
   // Helper function to render the appropriate SVG icon based on the type of social media
   function iconSvg(type: string) {
     switch (type) {
@@ -47,10 +54,14 @@ export function OverviewCard({ data }: Props) {
         <div
           id="percent-overview"
           // Apply a class based on the status
-          className={data.status ? "green-status" : "red-status"}
+          className={statusClass}
         >
-          {/* Render the appropriate SVG icon based on the status */}
-          {data.status ? <UpSvg /> : <DownSvg />}
+          {/* Render a trend only when the data includes one */}
+          {data.status === undefined
+            ? null
+            : data.status
+              ? <UpSvg />
+              : <DownSvg />}
           <span id="margin-left">{data.percent}</span>
           <span>%</span>
         </div>

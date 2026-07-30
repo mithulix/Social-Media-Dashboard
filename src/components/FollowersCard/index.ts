@@ -37,6 +37,16 @@ export function FollowersCard({ borderTheme, data }: Props) {
     return null;
   }
 
+  const statusClass =
+    data.status === undefined
+      ? undefined
+      : data.status
+        ? "green-status"
+        : "red-status";
+  const metricLabel =
+    data.metricLabel ??
+    (data.type === "youtube" ? "subscribers" : "followers");
+
   return (
     // Render the followers card using the provided data
     <div id="followers-card-container">
@@ -54,21 +64,25 @@ export function FollowersCard({ borderTheme, data }: Props) {
           <strong>
             {data.followers}
           </strong>
-          {/* Render "subscribers" if the platform is YouTube, "followers" otherwise */}
-          <span>{data.type === "youtube" ? "subscribers" : "followers"}</span>
+          {/* Render the label for the primary metric */}
+          <span>{metricLabel}</span>
         </div>
 
         <div
           id="footer-card-followers"
           // Set the class of the card based on whether the count has gone up or down
-          className={data.status ? "green-status" : "red-status"}
+          className={statusClass}
         >
-          {/* Render the up or down SVG icon depending on the status */}
-          {data.status ? <UpSvg /> : <DownSvg />}
+          {/* Render a trend only when the data includes one */}
+          {data.status === undefined
+            ? null
+            : data.status
+              ? <UpSvg />
+              : <DownSvg />}
           {/* Render the followers overview */}
           <span>{data.followersOverview}</span>
-          {/* Render the string "Today" */}
-          <span>Today</span>
+          {/* Render the overview label */}
+          <span>{data.overviewLabel ?? "Today"}</span>
         </div>
       </div>
     </div>
