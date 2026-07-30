@@ -30,8 +30,8 @@ export function Dashboard() {
 
   return (
     <div id="dashboard-container">
-      {/* Render the header component, passing the first follower data as props */}
-      <Header data={data[0]} />
+      {/* Render the header component, passing all follower data as props */}
+      <Header data={data} />
 
       <div id="followers-container">
         {data.map((item) => (

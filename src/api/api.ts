@@ -24,6 +24,11 @@ export type fakeOverviewData = {
   status: boolean; // a boolean field that indicates the status of the data
 };
 
+// Sum the follower counts returned for every connected account
+export function getTotalFollowers(data: readonly dataFake[]): number {
+  return data.reduce((total, item) => total + item.followers, 0);
+}
+
 // Defining the fetchData function that makes an HTTP GET request to the provided URL and returns the response data
 export async function fetchData<T>(url: string): Promise<T[]> {
   try {
