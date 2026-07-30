@@ -1,13 +1,11 @@
-// Import the necessary SVG icons and the useState hook from React
-import { dataFake } from "../../api/api";
+// Import the data type and social platform SVG icons
+import type { dataFake } from "../../api/api";
 import { ReactComponent as DownSvg } from "../../assets/icon-down.svg";
 import { ReactComponent as UpSvg } from "../../assets/icon-up.svg";
 import { ReactComponent as FacebookSvg } from "../../assets/icon-facebook.svg";
 import { ReactComponent as InstagramSvg } from "../../assets/icon-instagram.svg";
 import { ReactComponent as TwitterSvg } from "../../assets/icon-twitter.svg";
 import { ReactComponent as YoutubeSvg } from "../../assets/icon-youtube.svg";
-import { useState } from 'react'
-
 // Import the styles for this component
 import "./styles.scss";
 
@@ -32,36 +30,25 @@ function iconSvg(type: string) {
   }
 }
 
-// This function takes a fake data object and returns a new object with
-// randomly generated numbers for the followers count, followers overview,
-// and status (whether the count has gone up or down)
-function calculateNumbers(numbers: dataFake) {
-  const followers = Math.floor(Math.random() * 100000) + 1000;
-  const followersOverview = Math.floor(Math.random() * 1000) + 1000;
-  const status = Math.random() < 0.5;
-
-  return {
-    followers,
-    followersOverview,
-    status
-  };
-}
-
 // This is the main component that renders the followers card
 export function FollowersCard({ borderTheme, data }: Props) {
-  // Initialize the state with a null value
-  const [latestNumbers] = useState<dataFake | null>(null);
-
   // If no data is provided, return null
   if (!data) {
     return null;
   }
 
-  // Calculate the random numbers to be displayed on the card
-  const dashboardNumbers = calculateNumbers(latestNumbers || data);
+  const statusClass =
+    data.status === undefined
+      ? undefined
+      : data.status
+        ? "green-status"
+        : "red-status";
+  const metricLabel =
+    data.metricLabel ??
+    (data.type === "youtube" ? "subscribers" : "followers");
 
   return (
-    // Render the followers card using the provided data and generated numbers
+    // Render the followers card using the provided data
     <div id="followers-card-container">
       <hr className={borderTheme} />
       <div id="followers-card-content" className="center">
@@ -75,23 +62,27 @@ export function FollowersCard({ borderTheme, data }: Props) {
         <div id="center-card-followers" className="center">
           {/* Render the followers count */}
           <strong>
-            {dashboardNumbers.followers}
+            {data.followers}
           </strong>
-          {/* Render "subscribers" if the platform is YouTube, "followers" otherwise */}
-          <span>{data.type === "youtube" ? "subscribers" : "followers"}</span>
+          {/* Render the label for the primary metric */}
+          <span>{metricLabel}</span>
         </div>
 
         <div
           id="footer-card-followers"
           // Set the class of the card based on whether the count has gone up or down
-          className={dashboardNumbers.status ? "green-status" : "red-status"}
+          className={statusClass}
         >
-          {/* Render the up or down SVG icon depending on the status */}
-          {dashboardNumbers.status ? <UpSvg /> : <DownSvg />}
+          {/* Render a trend only when the data includes one */}
+          {data.status === undefined
+            ? null
+            : data.status
+              ? <UpSvg />
+              : <DownSvg />}
           {/* Render the followers overview */}
-          <span>{dashboardNumbers.followersOverview}</span>
-          {/* Render the string "Today" */}
-          <span>Today</span>
+          <span>{data.followersOverview}</span>
+          {/* Render the overview label */}
+          <span>{data.overviewLabel ?? "Today"}</span>
         </div>
       </div>
     </div>

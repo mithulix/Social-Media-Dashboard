@@ -11,7 +11,9 @@ export type dataFake = {
   followers: number; // a number field that contains the number of followers of the data
   followersOverview: number; // a number field that contains the overview of followers of the data
   readonly type: string; // a required string field that contains the type of the data
-  status: boolean; // a boolean field that indicates the status of the data
+  status?: boolean; // an optional boolean field that indicates the status of the data
+  metricLabel?: string; // an optional label for the primary metric
+  overviewLabel?: string; // an optional label for the overview period or count
 };
 
 // Defining the fakeOverviewData type that represents the structure of the data returned from the "/fakeOverview" endpoint of the server
@@ -21,8 +23,30 @@ export type fakeOverviewData = {
   total: number; // a number field that contains the total of the data
   percent: number; // a number field that contains the percentage of the data
   readonly type: string; // a required string field that contains the type of the data
-  status: boolean; // a boolean field that indicates the status of the data
+  status?: boolean; // an optional boolean field that indicates the status of the data
 };
+
+// Sum the follower counts returned for every connected account
+export function getTotalFollowers(data: readonly dataFake[]): number {
+  return data.reduce((total, item) => total + item.followers, 0);
+}
+
+export function getDashboardSummary(data: readonly dataFake[]): {
+  label: string;
+  total: number;
+} {
+  const labels = new Set(
+    data.map((item) =>
+      item.metricLabel ?? (item.type === "youtube" ? "subscribers" : "followers")
+    )
+  );
+  const label = labels.size === 1 ? labels.values().next().value : undefined;
+
+  return {
+    label: label ?? "metrics",
+    total: getTotalFollowers(data)
+  };
+}
 
 // Defining the fetchData function that makes an HTTP GET request to the provided URL and returns the response data
 export async function fetchData<T>(url: string): Promise<T[]> {
